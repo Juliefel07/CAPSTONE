@@ -24,35 +24,7 @@ export default function SignUp() {
 
   const { width, height } = Dimensions.get("window");
 
-  const createFloatingAnimation = (duration) => {
-    const anim = new Animated.Value(0);
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(anim, { toValue: 1, duration, useNativeDriver: true }),
-        Animated.timing(anim, { toValue: 0, duration, useNativeDriver: true }),
-      ])
-    ).start();
-    return anim;
-  };
-
-  const animations = [
-    createFloatingAnimation(4000),
-    createFloatingAnimation(5000),
-    createFloatingAnimation(4500),
-    createFloatingAnimation(6000),
-    createFloatingAnimation(1500),
-    createFloatingAnimation(1800),
-  ];
-
-  const icons = [
-    { name: "cloud-outline", size: 40, top: height * 0.2, left: width * 0.2 },
-    { name: "balloon-outline", size: 30, top: height * 0.3, right: width * 0.1 },
-    { name: "sparkles-outline", size: 35, bottom: height * 0.15, left: width * 0.25 },
-    { name: "star-outline", size: 28, top: height * 0.3, left: width * 0.05 },
-    { name: "planet-outline", size: 45, bottom: height * 0.1, right: width * 0.2 },
-    { name: "heart-outline", size: 32, top: height * 0.2, left: width * 0.7 },
-  ];
-
+ 
   const handleSignUp = async () => {
     if (password !== confirmPassword) {
       Alert.alert("Password Error", "Passwords do not match.");
@@ -76,32 +48,7 @@ export default function SignUp() {
 
   return (
     <View style={styles.fullScreenWrapper}>
-      {icons.map((icon, idx) => (
-        <Animated.View
-          key={idx}
-          style={{
-            position: "absolute",
-            ...(icon.top && { top: icon.top }),
-            ...(icon.bottom && { bottom: icon.bottom }),
-            ...(icon.left && { left: icon.left }),
-            ...(icon.right && { right: icon.right }),
-            opacity: animations[idx].interpolate({
-              inputRange: [0, 1],
-              outputRange: [0.3, 1],
-            }),
-            transform: [
-              {
-                translateY: animations[idx].interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [0, -20 - idx * 5],
-                }),
-              },
-            ],
-          }}
-        >
-          <Ionicons name={icon.name} size={icon.size} color="#4C6FFF" />
-        </Animated.View>
-      ))}
+      
 
       <View style={styles.container}>
         {/* LOGO */}

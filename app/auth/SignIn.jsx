@@ -22,35 +22,7 @@ export default function SignIn() {
 
   const { width, height } = Dimensions.get("window");
 
-  const createFloatingAnimation = (duration) => {
-    const anim = new Animated.Value(0);
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(anim, { toValue: 1, duration, useNativeDriver: true }),
-        Animated.timing(anim, { toValue: 0, duration, useNativeDriver: true }),
-      ])
-    ).start();
-    return anim;
-  };
-
-  const animations = [
-    createFloatingAnimation(2000),
-    createFloatingAnimation(5000),
-    createFloatingAnimation(4500),
-    createFloatingAnimation(6000),
-    createFloatingAnimation(1500),
-    createFloatingAnimation(4800),
-  ];
-
-  const icons = [
-    { name: "airplane-outline", size: 60, top: height * 0.0, left: width * 0.1 },
-    { name: "planet-outline", size: 30, top: height * 0.3, right: width * 0.1 },
-    { name: "rocket-outline", size: 35, bottom: height * 0.2, left: width * 0.25 },
-    { name: "sunny-outline", size: 28, top: height * 0.4, left: width * 0.05 },
-    { name: "star-outline", size: 25, bottom: height * 0.2, right: width * 0.2 },
-    { name: "heart-outline", size: 32, top: height * 0.2, left: width * 0.7 },
-  ];
-
+ 
   const handleSignIn = async () => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
@@ -62,33 +34,7 @@ export default function SignIn() {
 
   return (
     <View style={styles.container}>
-      {icons.map((icon, index) => (
-        <Animated.View
-          key={index}
-          style={{
-            position: "absolute",
-            ...(icon.top !== undefined ? { top: icon.top } : {}),
-            ...(icon.bottom !== undefined ? { bottom: icon.bottom } : {}),
-            ...(icon.left !== undefined ? { left: icon.left } : {}),
-            ...(icon.right !== undefined ? { right: icon.right } : {}),
-            opacity: animations[index].interpolate({
-              inputRange: [0, 1],
-              outputRange: [0.3, 1],
-            }),
-            transform: [
-              {
-                translateY: animations[index].interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [0, -20 - index * 5],
-                }),
-              },
-            ],
-          }}
-        >
-          <Ionicons name={icon.name} size={icon.size} color="#4C6FFF" />
-        </Animated.View>
-      ))}
-
+      
       {/* LOGO */}
       <View style={styles.logoRow}>
         <Text style={styles.logoE}>e</Text>
